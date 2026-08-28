@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SkillGraph
 
-## Getting Started
+SkillGraph is a graph-powered developer explorer that shows the relationships between developers, skills, projects, and technologies.
 
-First, run the development server:
+The application uses **CognoDB** as the graph database and the official **Neo4j JavaScript driver** to query the graph.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Live Demo
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+https://skillgraph-sandy.vercel.app/
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## GitHub Repository
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+https://github.com/Hemanth-Pentakota/skillgraph
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Features
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Explore developers
+- View developer skills
+- View projects worked on
+- View technologies used
+- Explore relationships through an interactive knowledge graph
+- Multi-hop graph traversal using Cypher
+- Graph data stored in CognoDB
+- Parameterized database queries
+- Responsive web interface
+- Loading and error states
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Why a Graph Database?
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The main purpose of SkillGraph is to explore relationships between developers, skills, projects, and technologies.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+A relational database could store these entities using multiple tables and foreign keys. However, questions involving several relationships would require multiple joins.
+
+With a graph database, these relationships can be represented naturally:
+
+Developer → Skill → Project → Technology
+
+For example, SkillGraph can answer:
+
+> Which projects has a developer worked on that use technologies related to their skills?
+
+This type of multi-hop relationship traversal is natural in a graph database and is one of the main reasons CognoDB is used for this application.
+
+---
+
+## Data Model
+
+The graph contains four main node types:
+
+- `Developer`
+- `Skill`
+- `Project`
+- `Technology`
+
+Relationships:
+
+```text
+Developer
+    │
+    │ HAS_SKILL
+    ▼
+  Skill
+    │
+    │ USED_IN
+    ▼
+ Project
+    │
+    │ USES
+    ▼
+Technology
