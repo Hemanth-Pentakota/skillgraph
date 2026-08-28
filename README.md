@@ -72,3 +72,6 @@ Developer
     │ USES
     ▼
 Technology
+
+## Demo Video
+[Watch the SkillGraph Demo]https://drive.google.com/file/d/15ONUKFtzt-uR7yYZkJc0E5IwCRxpNroz/view?usp=sharing
